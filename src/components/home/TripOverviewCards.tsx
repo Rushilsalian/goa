@@ -97,15 +97,21 @@ export const TripOverviewCards: React.FC<TripOverviewCardsProps> = ({ onOpenRSVP
             <CreditCard className="w-6 h-6" />
           </div>
           <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-            Payment Deadlines
+            Payment & Budget
           </div>
           <div className="text-2xl font-black font-display text-white mt-1">
-            {TRIP_DATA.advanceAmount || '₹5,000 pp'}
+            {TRIP_DATA.advanceAmount || '₹3,000 pp'}
           </div>
           <p className="text-xs text-slate-300 mt-2">
             Advance due: <strong className="text-amber-300">{TRIP_DATA.advanceDeadline || '7 Jan 2026'}</strong><br />
             RSVP by: <strong className="text-rose-300">{TRIP_DATA.confirmationDeadline || '6 Jan 2026'}</strong>
           </p>
+          {TRIP_DATA.estimatedBudget && (
+            <div className="mt-3 pt-3 border-t border-white/5 flex items-center gap-1.5 text-xs text-emerald-300">
+              <CreditCard className="w-3.5 h-3.5" />
+              <span>Est. Total: <strong className="text-emerald-200">{TRIP_DATA.estimatedBudget}</strong></span>
+            </div>
+          )}
           <div className="mt-4 pt-3 border-t border-white/5 flex items-center gap-1.5 text-xs text-amber-300">
             <AlertCircle className="w-3.5 h-3.5" />
             <span>Confirm & Pay to Lock Spot</span>

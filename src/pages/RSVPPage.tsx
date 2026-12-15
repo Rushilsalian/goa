@@ -68,12 +68,22 @@ export const RSVPPage: React.FC = () => {
                 <span>Payment & Confirmation</span>
               </div>
               
+              {TRIP_DATA.estimatedBudget && (
+                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                  <div className="flex items-center gap-2 text-xs">
+                    <CreditCard className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span className="font-semibold text-emerald-200">Estimated Total Budget:</span>
+                    <span className="text-emerald-100 font-mono ml-auto">{TRIP_DATA.estimatedBudget}</span>
+                  </div>
+                </div>
+              )}
+              
               <div className="space-y-3">
                 <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20">
                   <div className="flex items-center gap-2 text-xs">
                     <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
                     <span className="font-semibold text-amber-200">Advance Payment:</span>
-                    <span className="text-white font-mono ml-auto">{TRIP_DATA.advanceAmount || '₹5,000 per person'}</span>
+                    <span className="text-white font-mono ml-auto">{TRIP_DATA.advanceAmount || '₹3,000 per person'}</span>
                   </div>
                   <div className="flex items-center gap-2 text-xs mt-1">
                     <Calendar className="w-3.5 h-3.5 text-amber-400 shrink-0" />

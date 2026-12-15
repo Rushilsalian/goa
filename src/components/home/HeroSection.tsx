@@ -87,6 +87,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenRSVP }) => {
             <span className="font-semibold text-emerald-300">{TRIP_DATA.confirmedSpots} Confirmed</span>
             <span className="text-slate-400">({TRIP_DATA.totalSpots - TRIP_DATA.confirmedSpots} Spots Open)</span>
           </div>
+
+          {TRIP_DATA.estimatedBudget && (
+            <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-emerald-500/15 border border-emerald-500/30">
+              <CreditCard className="w-4 h-4 text-emerald-400" />
+              <span>Est. Budget: <strong className="text-emerald-200">{TRIP_DATA.estimatedBudget}</strong></span>
+            </div>
+          )}
         </div>
 
         {/* Payment Deadline Alert */}

@@ -129,5 +129,6 @@ export interface TripMeta {
   advanceDeadline?: string;
   confirmationDeadline?: string;
   advanceAmount?: string;
+  estimatedBudget?: string;
 }
 

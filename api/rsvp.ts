@@ -175,7 +175,7 @@ async function sendOrganizerEmail(data: {
               <span>⚠️</span> Payment Deadlines
             </div>
             <div style="color: #E2E8F0; font-size: 14px; line-height: 2;">
-              <strong style="color: #F59E0B;">Advance:</strong> ₹5,000 pp by <strong style="color: #FFFFFF;">7 Jan 2026</strong><br>
+              <strong style="color: #F59E0B;">Advance:</strong> ₹3,000 pp by <strong style="color: #FFFFFF;">7 Jan 2026</strong><br>
               <strong style="color: #EF4444;">RSVP Confirmation:</strong> Before <strong style="color: #FFFFFF;">6 Jan 2026</strong>
             </div>
           </div>
@@ -321,7 +321,7 @@ async function sendGuestConfirmationEmail(data: {
               <span>💰</span> Payment Deadlines
             </div>
             <div style="color: #E2E8F0; font-size: 14px; line-height: 2; text-align: center;">
-              <strong style="color: #F59E0B;">Advance:</strong> ₹5,000 per person by <strong style="color: #FFFFFF;">7 January 2026</strong><br>
+              <strong style="color: #F59E0B;">Advance:</strong> ₹3,000 per person by <strong style="color: #FFFFFF;">7 January 2026</strong><br>
               <strong style="color: #EF4444;">RSVP Confirmation:</strong> Before <strong style="color: #FFFFFF;">6 January 2026</strong>
             </div>
             <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #F59E0B30; text-align: center;">
@@ -356,7 +356,7 @@ async function sendGuestConfirmationEmail(data: {
               <span>📋</span> Next Steps
             </div>
             <ol style="margin: 0; padding-left: 20px; color: #94A3B8; font-size: 13px; line-height: 2.2;">
-              <li><strong style="color: #E2E8F0;">Pay advance ₹5,000 pp</strong> by 7 Jan 2026 (UPI/Bank details on WhatsApp)</li>
+              <li><strong style="color: #E2E8F0;">Pay advance ₹3,000 pp</strong> by 7 Jan 2026 (UPI/Bank details on WhatsApp)</li>
               <li><strong style="color: #E2E8F0;">Book your train tickets</strong> via IRCTC (Mumbai CSMT → Madgaon)</li>
               <li><strong style="color: #E2E8F0;">Confirm accommodation</strong> at your preferred North Goa property</li>
               <li><strong style="color: #E2E8F0;">Join the WhatsApp group</strong> (link will be shared closer to dates)</li>

@@ -19,7 +19,8 @@ export const TRIP_DATA: TripMeta = {
   // Payment deadlines
   advanceDeadline: "7 January 2026",
   confirmationDeadline: "6 January 2026",
-  advanceAmount: "₹5,000 per person",
+  advanceAmount: "₹3,000 per person",
+  estimatedBudget: "₹10,000–12,000 per person",
 };
 
 export const TRIP_COUNTDOWN_TARGET = "2026-03-18T21:54:00+05:30";
