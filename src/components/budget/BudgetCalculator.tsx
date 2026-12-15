@@ -4,7 +4,7 @@ import { formatINR } from '../../lib/utils';
 import { SectionHeading } from '../common/SectionHeading';
 import { 
   Users, 
-  Fuel, 
+  Train, 
   CreditCard, 
   Home, 
   Utensils, 
@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 
 const iconMap: Record<string, React.FC<{ className?: string }>> = {
-  Fuel,
+  Train,
   CreditCard,
   Home,
   Utensils,
@@ -67,7 +67,7 @@ export const BudgetCalculator: React.FC = () => {
   }, [totalActual, groupSize]);
 
   const perPersonPerDay = useMemo(() => {
-    return Math.round(perPersonEstimated / 6);
+    return Math.round(perPersonEstimated / 5);
   }, [perPersonEstimated]);
 
   const budgetDifference = totalActual - totalEstimated;
@@ -119,7 +119,7 @@ export const BudgetCalculator: React.FC = () => {
           </div>
           <div className="text-xs text-slate-300 mt-2 flex items-center gap-1.5">
             <span className="text-goa-orange font-semibold">Entire Crew ({groupSize} Boys)</span>
-            <span>• 6 Days</span>
+            <span>• 5 Days</span>
           </div>
         </div>
 
@@ -146,7 +146,7 @@ export const BudgetCalculator: React.FC = () => {
             {formatINR(perPersonPerDay)}
           </div>
           <div className="text-xs text-slate-300 mt-2">
-            6 Days / 5 Nights duration
+            5 Days / 4 Nights duration
           </div>
         </div>
 

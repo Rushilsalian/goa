@@ -10,7 +10,9 @@ import {
   Users, 
   ArrowRight,
   Compass,
-  Flame
+  Flame,
+  AlertCircle,
+  CreditCard
 } from 'lucide-react';
 
 interface HeroSectionProps {
@@ -40,9 +42,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenRSVP }) => {
         {/* Expedition Tag */}
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-xs sm:text-sm font-bold tracking-widest uppercase text-white shadow-glass">
           <Flame className="w-4 h-4 text-goa-orange animate-bounce" />
-          <span>Mumbai To Goa Highway Expedition</span>
+          <span>Mumbai To Goa Konkan Railway Expedition</span>
           <span className="w-1.5 h-1.5 rounded-full bg-goa-orange" />
-          <span className="text-goa-tealLight">Dec 12 – 17, 2026</span>
+          <span className="text-goa-tealLight">Mar 18 – 22, 2026</span>
         </div>
 
         {/* Main Branding Title */}
@@ -54,7 +56,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenRSVP }) => {
             The Boys Trip
           </p>
           <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-slate-300 font-normal leading-relaxed">
-            6 Days. 5 Nights. 590 Kilometers of highway tarmac, mountain ghat curves, golden beach sunsets, and unforgettable memories.
+            5 Days. 4 Nights. 590 Kilometers of scenic Konkan Railway, coastal tunnels, golden beach sunsets, and unforgettable memories.
           </p>
         </div>
 
@@ -72,20 +74,40 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenRSVP }) => {
 
           <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-goa-card/80 border border-white/10 backdrop-blur-md">
             <Calendar className="w-4 h-4 text-goa-tealLight" />
-            <span>6 Days / 5 Nights</span>
+            <span>{TRIP_DATA.durationDays} Days / {TRIP_DATA.durationNights} Nights</span>
           </div>
 
           <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-goa-card/80 border border-white/10 backdrop-blur-md">
             <Car className="w-4 h-4 text-amber-400" />
-            <span>Personal SUV (~590 km)</span>
+            <span>{TRIP_DATA.transport} (~590 km)</span>
           </div>
 
           <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-goa-card/80 border border-white/10 backdrop-blur-md">
             <Users className="w-4 h-4 text-emerald-400" />
-            <span className="font-semibold text-emerald-300">4 Confirmed</span>
-            <span className="text-slate-400">(2 Spots Open)</span>
+            <span className="font-semibold text-emerald-300">{TRIP_DATA.confirmedSpots} Confirmed</span>
+            <span className="text-slate-400">({TRIP_DATA.totalSpots - TRIP_DATA.confirmedSpots} Spots Open)</span>
           </div>
         </div>
+
+        {/* Payment Deadline Alert */}
+        {TRIP_DATA.advanceDeadline && TRIP_DATA.confirmationDeadline && (
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 px-4 py-3 rounded-2xl bg-amber-500/15 border border-amber-500/40 backdrop-blur-md animate-pulse">
+            <div className="flex items-center gap-2 text-amber-300">
+              <AlertCircle className="w-5 h-5" />
+              <span className="text-xs font-bold uppercase tracking-wider">Important Deadlines</span>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm">
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-500/30">
+                <CreditCard className="w-3.5 h-3.5 text-amber-400" />
+                <span>Advance: <strong className="text-amber-200">{TRIP_DATA.advanceAmount}</strong> by <strong className="text-white">{TRIP_DATA.advanceDeadline}</strong></span>
+              </div>
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-500/30">
+                <AlertCircle className="w-3.5 h-3.5 text-rose-400" />
+                <span>RSVP Confirmation <strong className="text-white">before {TRIP_DATA.confirmationDeadline}</strong></span>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">

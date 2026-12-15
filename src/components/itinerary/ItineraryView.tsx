@@ -3,11 +3,13 @@ import { ITINERARY_DAYS } from '../../data/itinerary';
 import { ActivityCard } from './ActivityCard';
 import { DayTimeline } from './DayTimeline';
 import { SectionHeading } from '../common/SectionHeading';
+import { generateItineraryPDF } from '../../lib/pdf';
 import {
   LayoutGrid,
   GitCommit,
   Home,
-  Car
+  Car,
+  Download
 } from 'lucide-react';
 
 export const ItineraryView: React.FC = () => {
@@ -18,16 +20,25 @@ export const ItineraryView: React.FC = () => {
     ? ITINERARY_DAYS
     : ITINERARY_DAYS.filter((d) => d.dayNumber === selectedDayNumber);
 
+  const handleDownloadPDF = () => {
+    try {
+      generateItineraryPDF();
+    } catch (error) {
+      console.error('PDF generation failed:', error);
+      alert('Failed to generate PDF. Please try again.');
+    }
+  };
+
   return (
     <div className="py-12 md:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <SectionHeading
-        badge="6-Day Road Expedition"
+        badge="5-Day Train Expedition"
         title="Complete Day-Wise"
         highlight="Goa Itinerary"
-        subtitle="Every hour mapped out: scenic highway ghats, Portuguese ramparts, beach shacks, and vibrant parties across North and South Goa."
+        subtitle="Every hour mapped out: scenic Konkan Railway journey, Portuguese ramparts, beach shacks, and vibrant parties across North and South Goa."
       />
 
-      {/* Control Bar: Day Filter + View Switcher */}
+      {/* Control Bar: Day Filter + View Switcher + Download */}
       <div className="sticky top-20 z-20 backdrop-blur-xl bg-goa-dark/85 p-3 rounded-3xl border border-white/10 mb-8 flex flex-col md:flex-row items-center justify-between gap-4 shadow-glass">
         {/* Day Selector Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-1 md:pb-0 scrollbar-none">
@@ -36,9 +47,8 @@ export const ItineraryView: React.FC = () => {
             className={`px-4 py-2 rounded-2xl text-xs font-bold tracking-wide uppercase whitespace-nowrap transition-all ${selectedDayNumber === 'all'
                 ? 'bg-gradient-to-r from-goa-orange to-amber-500 text-white shadow-glow-orange'
                 : 'bg-white/5 text-slate-300 hover:bg-white/10'
-              }`}
-          >
-            All 6 Days
+              }`}>
+            All 5 Days
           </button>
 
           {ITINERARY_DAYS.map((day) => (
@@ -48,22 +58,20 @@ export const ItineraryView: React.FC = () => {
               className={`px-3.5 py-2 rounded-2xl text-xs font-bold tracking-wide whitespace-nowrap transition-all ${selectedDayNumber === day.dayNumber
                   ? 'bg-gradient-to-r from-goa-orange to-amber-500 text-white shadow-glow-orange'
                   : 'bg-white/5 text-slate-300 hover:bg-white/10'
-                }`}
-            >
+                }`}>
               Day {day.dayNumber}
             </button>
           ))}
         </div>
 
-        {/* View Switcher: Timeline vs Cards */}
-        <div className="flex items-center gap-1 bg-goa-card/80 p-1.5 rounded-2xl border border-white/10 shrink-0">
+        {/* View Switcher: Timeline vs Cards & Download Button */}
+        <div className="flex items-center gap-2 bg-goa-card/80 p-1.5 rounded-2xl border border-white/10 shrink-0">
           <button
             onClick={() => setViewMode('timeline')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${viewMode === 'timeline'
                 ? 'bg-goa-orange text-white shadow-sm'
                 : 'text-slate-400 hover:text-white'
-              }`}
-          >
+              }`}>
             <GitCommit className="w-4 h-4" />
             <span>Timeline</span>
           </button>
@@ -73,10 +81,17 @@ export const ItineraryView: React.FC = () => {
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${viewMode === 'cards'
                 ? 'bg-goa-orange text-white shadow-sm'
                 : 'text-slate-400 hover:text-white'
-              }`}
-          >
+              }`}>
             <LayoutGrid className="w-4 h-4" />
             <span>Cards</span>
+          </button>
+
+          <button
+            onClick={handleDownloadPDF}
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-goa-tealLight to-teal-500 hover:from-teal-500 hover:to-goa-tealLight transition-all shadow-glow-teal"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Download PDF</span>
           </button>
         </div>
       </div>

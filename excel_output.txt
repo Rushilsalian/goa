@@ -1,0 +1,32 @@
+=== Sheet: Train ===
+Dimensions: A1:E11
+Trains |  |  |  | 
+18thMarch | 23:02:00 | 20111 – Konkan Kanya Express | CSMT → Madgaon | 2026-03-19 09:42:00
+18thMarch | 21:54:00 | 12133 Mangaluru Express |  | 07:30:00
+ |  |  |  | 
+22nd March | 14:40:00 | 22230 – Vande Bharat | Madgaon → Mumbai CSMT | 22:30:00
+ | 15:05:00 | 12052 Jan Shatabdi |  | 00:10:00
+ | 19:00:00 | 20112 Konkan Kanya |  | 05:40:00
+ | 09:15:00 | 10104 Mandovi |  | 21:45:00
+ |  |  |  | 
+Booking Dates | 2027-01-17 00:00:00 |  |  | 
+ | 2027-01-21 00:00:00 |  |  | 
+
+=== Sheet: Stay ===
+Dimensions: A1:D4
+Property | Nearest Beach | Approx Price | Type
+goSTOPS Goa Baga | Baga | ₹700–1,000 per person/night | Hostel
+Villa Calangute Phase 5 | Calangute | ₹1,000–1,300 per person/night | Private villa-style
+The Hosteller Candolim | Candolim and Baga | ₹800–1,100 per person/night | Hostel
+
+=== Sheet: itinerary ===
+Dimensions: A1:C8
+19 March – Friday | 20 March – Saturday | Sunday, 21 March(South Goa)
+9:42 AM – Reach Madgaon. | Anjuna and Vagator during the day | Cabo de Rama Fort
+10:30 AM – Breakfast and transfer to accommodation. | Return to hotel and get ready | Agonda Beach
+1:00 PM – Check-in / lunch / rest. | 7:00 PM – Leave for Panaji | Palolem Beach
+4:00 PM – Baga Beach. | 8:00 PM onwards – Casino, buffet and entertainment | 
+6:00 PM – Beach shack and sunset. |  | 
+8:30 PM – Dinner. |  | 
+10:00 PM onwards – Tito's Lane, Tito's or Mambo's. |  | 
+

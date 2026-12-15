@@ -31,15 +31,19 @@ export async function sendRSVPEmail(formData: RSVPFormData): Promise<EmailSendRe
     timeStyle: 'medium',
   });
 
+  const guestCount = formData.guestCount || 1;
+  const guestText = guestCount === 1 ? 'Just me' : `Me + ${guestCount - 1} guest${guestCount > 2 ? 's' : ''} (${guestCount} total)`;
+
   const templateParams: Record<string, string> = {
     to_email: EMAILJS_CONFIG.recipientEmail,
     participant_name: formData.fullName,
     participant_email: formData.email,
     participant_phone: formData.mobile,
+    guest_count: guestText,
     attendance_status: formData.attendance === 'yes' ? "HELL YEAH! Confirmed In (Yes)" : "Cannot Make It (No)",
     optional_message: formData.message || 'No additional notes provided.',
     submission_timestamp: timestamp,
-    trip_title: "GOA '26 — The Boys Trip (12-17 Dec 2026)",
+    trip_title: "GOA '26 — The Boys Trip (18-22 Mar 2026)",
   };
 
   // If environment variables are missing, do not fake a success!

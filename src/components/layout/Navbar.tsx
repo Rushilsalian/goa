@@ -66,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRSVP }) => {
                     GOA '26
                   </span>
                   <span className="px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wider rounded bg-goa-orange/20 text-goa-orange border border-goa-orange/30">
-                    DEC 12-17
+                    MAR 18-22
                   </span>
                 </div>
                 <span className="text-[11px] font-medium text-slate-400 tracking-wide">
@@ -160,7 +160,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRSVP }) => {
               <span>Confirm Your Spot (RSVP)</span>
             </button>
             <p className="text-center text-xs text-slate-400">
-              December 12 - 17, 2026 • Mumbai to Goa Road Trip
+              March 18 - 22, 2026 • Mumbai to Goa Train Trip
             </p>
           </div>
         </div>

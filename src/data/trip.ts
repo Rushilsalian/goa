@@ -2,23 +2,27 @@ import { TripMeta } from '../types';
 
 export const TRIP_DATA: TripMeta = {
   title: "GOA '26 — The Boys Trip",
-  subtitle: "The Ultimate Coastal Road Expedition from Mumbai to Goa",
-  departureDate: "12 December 2026",
-  returnDate: "17 December 2026",
+  subtitle: "The Ultimate Mumbai to Goa Train Expedition",
+  departureDate: "18 March 2026",
+  returnDate: "22 March 2026",
   startLocation: "Mumbai",
   destination: "Goa (North & South)",
-  transport: "Personal Car (SUV)",
-  durationDays: 6,
-  durationNights: 5,
+  transport: "Train (Konkan Railway)",
+  durationDays: 5,
+  durationNights: 4,
   tripType: "Boys Trip",
   totalSpots: 6,
   confirmedSpots: 4,
   distanceKm: 590,
-  estimatedDriveTime: "10-11 Hours",
-  keyRoute: "Mumbai → Pune Expressway → Satara → Kolhapur → Nipani → Amboli Ghat → North Goa",
+  estimatedDriveTime: "~10-12 Hours by Train",
+  keyRoute: "Mumbai CSMT → Madgaon (Goa) via Konkan Railway",
+  // Payment deadlines
+  advanceDeadline: "7 January 2026",
+  confirmationDeadline: "6 January 2026",
+  advanceAmount: "₹5,000 per person",
 };
 
-export const TRIP_COUNTDOWN_TARGET = "2026-12-12T05:00:00+05:30";
+export const TRIP_COUNTDOWN_TARGET = "2026-03-18T21:54:00+05:30";
 
 export interface RouteWaypoint {
   id: string;
@@ -32,78 +36,53 @@ export interface RouteWaypoint {
 export const ROUTE_WAYPOINTS: RouteWaypoint[] = [
   {
     id: "mumbai",
-    name: "Mumbai (Starting Point)",
+    name: "Mumbai CSMT (Departure)",
     distanceFromStart: "0 km",
-    driveTime: "5:00 AM Departure",
-    description: "Roll out before dawn to beat Navi Mumbai morning traffic.",
+    driveTime: "9:54 PM / 11:02 PM Departure",
+    description: "Board your train from Chhatrapati Shivaji Maharaj Terminus. Two train options available.",
     tag: "origin",
   },
   {
-    id: "expressway",
-    name: "Mumbai-Pune Expressway",
-    distanceFromStart: "95 km",
-    driveTime: "6:30 AM",
-    description: "Smooth 6-lane cruise through Khandala & Bhor Ghat.",
-    tag: "highway",
-  },
-  {
-    id: "satara",
-    name: "Satara / Karad Pitstop",
-    distanceFromStart: "240 km",
-    driveTime: "9:00 AM",
-    description: "Breakfast break for hot Misal Pav, fresh filter coffee, and car fuel top-up.",
-    tag: "pitstop",
-  },
-  {
-    id: "kolhapur",
-    name: "Kolhapur Bypass",
-    distanceFromStart: "380 km",
-    driveTime: "12:00 PM",
-    description: "Authentic Kolhapuri lunch stop (famous mutton/chicken thali & Tambada/Pandhara rassa).",
-    tag: "pitstop",
-  },
-  {
-    id: "amboli",
-    name: "Amboli Ghat Pass",
-    distanceFromStart: "490 km",
-    driveTime: "2:30 PM",
-    description: "Misty Western Ghats descent with winding forest curves, waterfall viewpoints and Konkan breeze.",
+    id: "konkan",
+    name: "Konkan Railway Journey",
+    distanceFromStart: "~590 km",
+    driveTime: "Overnight Journey",
+    description: "Scenic overnight journey along the Konkan coast through tunnels, bridges, and lush Western Ghats landscapes.",
     tag: "scenic",
   },
   {
-    id: "goa",
-    name: "North Goa (Candolim/Baga)",
+    id: "madgaon",
+    name: "Madgaon Junction (Arrival)",
     distanceFromStart: "590 km",
-    driveTime: "4:30 PM Arrival",
-    description: "Touchdown in paradise! Villa check-in, unpack, and head straight to beach shacks for sunset.",
+    driveTime: "7:30 AM / 9:42 AM Arrival (19 March)",
+    description: "Arrive in Goa! Transfer to your chosen accommodation in North Goa.",
     tag: "destination",
   },
 ];
 
 export const TRIP_HIGHLIGHTS = [
   {
-    title: "Epic Western Ghats Roadtrip",
-    desc: "Cruising 590 km of highway tarmac, mountain passes, and lush coastal valleys with the boys' playlist on blast.",
-    icon: "Compass",
-    stat: "590 KM Drive",
+    title: "Scenic Konkan Railway Journey",
+    desc: "Overnight train ride through 92 tunnels and over 2,000 bridges along the stunning Konkan coastline.",
+    icon: "Train",
+    stat: "590 KM Rail",
   },
   {
-    title: "North Goa Pulse & Parties",
-    desc: "From Tito's Lane & Baga shack vibes to sunset drinks at Vagator and legendary coastal nightlife.",
+    title: "North Goa Beaches & Nightlife",
+    desc: "Baga, Calangute, Anjuna, Vagator - beach shacks, water sports, Tito's Lane, and legendary club nights.",
     icon: "Flame",
     stat: "3 Nights North",
   },
   {
     title: "Historic Forts & Culture",
-    desc: "Exploring the iconic Dil Chahta Hai ramparts of Chapora Fort, 17th-century Fort Aguada, and Old Goa basilicas.",
+    desc: "Chapora Fort (Dil Chahta Hai), Aguada Fort, Old Goa churches, and Panaji's Latin Quarter.",
     icon: "Shield",
     stat: "4 Major Landmarks",
   },
   {
-    title: "South Goa Serenity & Shacks",
-    desc: "Unwinding at Palolem's crescent bay, tranquil Agonda waves, Cabo de Rama cliffs, and beachside BBQ.",
+    title: "South Goa Serenity",
+    desc: "Cabo de Rama cliffs, tranquil Agonda Beach, and Palolem's crescent bay paradise.",
     icon: "Palmtree",
-    stat: "2 Nights South",
+    stat: "1 Day South Goa",
   },
 ];
-

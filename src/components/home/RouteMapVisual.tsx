@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { ROUTE_WAYPOINTS, RouteWaypoint } from '../../data/trip';
 import { SectionHeading } from '../common/SectionHeading';
-import {
-  Navigation,
-  Clock,
-  Car,
-  ExternalLink,
-  ChevronRight,
-  Sparkles
+import { 
+  Navigation, 
+  Clock, 
+  Train, 
+  ExternalLink, 
+  ChevronRight, 
+  Sparkles 
 } from 'lucide-react';
 
 export const RouteMapVisual: React.FC = () => {
@@ -16,10 +16,10 @@ export const RouteMapVisual: React.FC = () => {
   return (
     <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <SectionHeading
-        badge="Roadtrip Master Route"
+        badge="Konkan Railway Route"
         title="Mumbai to Goa"
-        highlight="Scenic Highway Roadmap"
-        subtitle="590 km of highway tarmac, mountain passes, and Konkan breezes. Early 5:00 AM departure to conquer the Western Ghats."
+        highlight="Scenic Train Journey"
+        subtitle="590 km along the legendary Konkan Railway — 92 tunnels, 2,000+ bridges, and breathtaking Arabian Sea vistas. Overnight comfort, dawn arrival in paradise."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -27,12 +27,12 @@ export const RouteMapVisual: React.FC = () => {
         <div className="lg:col-span-7 space-y-3">
           <div className="p-4 rounded-2xl bg-white/5 border border-white/5 flex items-center justify-between text-xs sm:text-sm text-slate-300 mb-4">
             <div className="flex items-center gap-2">
-              <Car className="w-4 h-4 text-goa-orange" />
-              <span className="font-semibold text-white">Route:</span> NH 48 + Amboli Ghat / NH 66
+              <Train className="w-4 h-4 text-goa-orange" />
+              <span className="font-semibold text-white">Route:</span> Konkan Railway (Mumbai CSMT → Madgaon)
             </div>
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-goa-tealLight" />
-              <span>Est. Drive: 10 - 11 Hours</span>
+              <span>Est. Journey: ~10-12 Hours</span>
             </div>
           </div>
 
@@ -46,8 +46,7 @@ export const RouteMapVisual: React.FC = () => {
                   className={`relative cursor-pointer p-4 sm:p-5 rounded-2xl transition-all duration-300 ${isSelected
                       ? 'bg-goa-card border border-goa-orange/50 shadow-glow-orange translate-x-1'
                       : 'bg-goa-card/60 border border-white/5 hover:border-white/20 hover:bg-goa-card'
-                    }`}
-                >
+                    }`}>
                   {/* Waypoint Dot on Line */}
                   <div
                     className={`absolute -left-[31px] sm:-left-[39px] top-6 w-4 h-4 rounded-full border-2 transition-all ${isSelected
@@ -76,8 +75,7 @@ export const RouteMapVisual: React.FC = () => {
 
                     <ChevronRight
                       className={`w-5 h-5 shrink-0 transition-transform ${isSelected ? 'text-goa-orange translate-x-1' : 'text-slate-500'
-                        }`}
-                    />
+                        }`} />
                   </div>
                 </div>
               );
@@ -112,23 +110,23 @@ export const RouteMapVisual: React.FC = () => {
               {activeWaypoint.description}
             </p>
 
-            {/* Roadtrip Highlights for Selected Waypoint */}
+            {/* Railway Highlights for Selected Waypoint */}
             <div className="space-y-2 pt-2">
               <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                Expedition Notes:
+                Journey Notes:
               </div>
               <ul className="text-xs text-slate-300 space-y-1.5">
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-goa-orange" />
-                  <span>Cruising via Expressway & NH 48 corridor</span>
+                  <span>Konkan Railway: India's most scenic rail route</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-goa-tealLight" />
-                  <span>Driver changeover & hydration schedule synced</span>
+                  <span>92 tunnels & 2,000+ bridges along the coast</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                  <span>Offline GPS maps & Spotify playlist ready</span>
+                  <span>Overnight journey = save a day, wake up in Goa</span>
                 </li>
               </ul>
             </div>
@@ -141,7 +139,7 @@ export const RouteMapVisual: React.FC = () => {
               className="w-full py-3.5 px-5 rounded-2xl text-xs font-bold uppercase tracking-wider text-white bg-white/10 hover:bg-white/15 border border-white/10 transition-colors flex items-center justify-center gap-2 group"
             >
               <Navigation className="w-4 h-4 text-goa-orange group-hover:scale-110 transition-transform" />
-              <span>Open in Google Maps Navigation</span>
+              <span>Open in Google Maps</span>
               <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
             </a>
           </div>

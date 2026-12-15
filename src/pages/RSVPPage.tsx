@@ -2,7 +2,7 @@ import React from 'react';
 import { RSVPForm } from '../components/rsvp/RSVPForm';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { TRIP_DATA } from '../data/trip';
-import { Sparkles, Calendar, MapPin, Car, Shield } from 'lucide-react';
+import { Sparkles, Calendar, MapPin, Train, Server, CreditCard, AlertCircle, Info } from 'lucide-react';
 
 export const RSVPPage: React.FC = () => {
   return (
@@ -37,28 +37,68 @@ export const RSVPPage: React.FC = () => {
                 <span>{TRIP_DATA.startLocation} → {TRIP_DATA.destination}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Car className="w-4 h-4 text-amber-400 shrink-0" />
+                <Train className="w-4 h-4 text-amber-400 shrink-0" />
                 <span>{TRIP_DATA.transport} • {TRIP_DATA.estimatedDriveTime}</span>
               </div>
             </div>
 
             <div className="p-3.5 rounded-2xl bg-white/5 border border-white/5 text-[11px] text-slate-300 leading-relaxed">
-              <span className="font-semibold text-white">Current Roster:</span> 4 of 6 spots confirmed. 2 spots left for the boys. Confirming early helps finalize villa and chalet bookings!
+              <span className="font-semibold text-white">Current Roster:</span> {TRIP_DATA.confirmedSpots} of {TRIP_DATA.totalSpots} spots confirmed. {TRIP_DATA.totalSpots - TRIP_DATA.confirmedSpots} spots left. Confirming early helps finalize accommodation bookings!
             </div>
           </div>
 
           <div className="glass-card rounded-3xl p-6 border border-white/10 space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
-              <Shield className="w-4 h-4 text-goa-orange" />
+              <Server className="w-4 h-4 text-goa-tealLight" />
               <span>Submission Routing</span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Upon submission, your details will be formatted and securely transmitted via EmailJS to organizer email:
+              Upon submission, your details are sent securely to our backend API which sends SMTP emails to both the organizer and you (if attending). No client-side credentials exposed.
             </p>
             <div className="p-2.5 rounded-xl bg-goa-dark font-mono text-xs text-goa-tealLight font-semibold text-center border border-white/5">
-              rushilsalian13@gmail.com
+              POST /api/rsvp → SMTP (Nodemailer)
             </div>
           </div>
+
+          {/* Payment Deadlines Card */}
+          {TRIP_DATA.advanceDeadline && TRIP_DATA.confirmationDeadline && (
+            <div className="glass-card rounded-3xl p-6 border border-amber-500/30 bg-amber-500/5 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
+                <CreditCard className="w-4 h-4" />
+                <span>Payment & Confirmation</span>
+              </div>
+              
+              <div className="space-y-3">
+                <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20">
+                  <div className="flex items-center gap-2 text-xs">
+                    <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
+                    <span className="font-semibold text-amber-200">Advance Payment:</span>
+                    <span className="text-white font-mono ml-auto">{TRIP_DATA.advanceAmount || '₹5,000 per person'}</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs mt-1">
+                    <Calendar className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <span className="text-slate-300">Due by <strong className="text-amber-200">{TRIP_DATA.advanceDeadline}</strong></span>
+                  </div>
+                </div>
+                
+                <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20">
+                  <div className="flex items-center gap-2 text-xs">
+                    <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                    <span className="font-semibold text-rose-200">RSVP Confirmation:</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs mt-1">
+                    <Calendar className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                    <span className="text-slate-300">Must confirm <strong className="text-rose-200">before {TRIP_DATA.confirmationDeadline}</strong></span>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="p-3 rounded-xl bg-white/5 border border-white/5 text-[11px] text-slate-300 leading-relaxed">
+                <Info className="w-3.5 h-3.5 text-goa-tealLight inline-block mr-1" />
+                <span>After RSVP, you'll receive payment details (UPI/Bank) via email. Share payment screenshot on WhatsApp group for tracking.</span>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Right Column: RSVP Form */}

@@ -4,12 +4,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import confetti from 'canvas-confetti';
 import { 
-  sendRSVPEmail, 
-  EMAILJS_CONFIG, 
-  EmailSendResult 
-} from '../../lib/emailjs';
-import { RSVPFormData } from '../../types';
-import { 
   Sparkles, 
   CheckCircle2, 
   AlertCircle, 
@@ -20,8 +14,10 @@ import {
   Phone, 
   MessageSquare,
   Info,
-  Copy,
-  Check
+  Users,
+  ShieldCheck,
+  XCircle,
+  Receipt
 } from 'lucide-react';
 
 const rsvpSchema = z.object({
@@ -39,10 +35,31 @@ const rsvpSchema = z.object({
   attendance: z.enum(['yes', 'no'], {
     required_error: 'Please let the boys know if you are coming',
   }),
+  guestCount: z.number().int().min(1).max(10).optional(),
+  paymentRef: z.string().max(50).optional(),
   message: z.string().max(300, { message: 'Message cannot exceed 300 characters' }).optional(),
 });
 
 type RSVPFormValues = z.infer<typeof rsvpSchema>;
+
+interface RSVPSubmissionResponse {
+  success: boolean;
+  message: string;
+  data?: {
+    id: string;
+    fullName: string;
+    email: string;
+    mobile: string;
+    attendance: 'yes' | 'no';
+    guestCount: number;
+    paymentRef?: string;
+    createdAt: string;
+    organizerEmailStatus: 'pending' | 'sent' | 'failed';
+    guestEmailStatus: 'pending' | 'sent' | 'failed' | 'not_applicable';
+  };
+  error?: string;
+  retryAfter?: number;
+}
 
 interface RSVPFormProps {
   onSuccess?: () => void;
@@ -51,8 +68,7 @@ interface RSVPFormProps {
 
 export const RSVPForm: React.FC<RSVPFormProps> = ({ onSuccess, standalone = false }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submissionResult, setSubmissionResult] = useState<EmailSendResult | null>(null);
-  const [copiedKey, setCopiedKey] = useState(false);
+  const [submissionResult, setSubmissionResult] = useState<RSVPSubmissionResponse | null>(null);
 
   const {
     register,
@@ -64,6 +80,7 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ onSuccess, standalone = fals
     resolver: zodResolver(rsvpSchema),
     defaultValues: {
       attendance: 'yes',
+      guestCount: 1,
       message: '',
     },
   });
@@ -87,23 +104,34 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ onSuccess, standalone = fals
     setIsSubmitting(true);
     setSubmissionResult(null);
 
-    const result = await sendRSVPEmail(data as RSVPFormData);
-    setIsSubmitting(false);
-    setSubmissionResult(result);
+    try {
+      const response = await fetch('/api/rsvp', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
 
-    if (result.success || (result.notConfigured && data.attendance === 'yes')) {
-      triggerConfetti();
-      if (onSuccess) {
-        setTimeout(onSuccess, 5000);
+      const result = await response.json();
+      
+      setIsSubmitting(false);
+      setSubmissionResult(result);
+
+      if (result.success) {
+        triggerConfetti();
+        if (onSuccess) {
+          setTimeout(onSuccess, 5000);
+        }
       }
+    } catch (error) {
+      setIsSubmitting(false);
+      setSubmissionResult({
+        success: false,
+        message: 'Network error. Please check your connection and try again.',
+        error: error instanceof Error ? error.message : 'Unknown error',
+      });
     }
-  };
-
-  const handleCopyEnv = () => {
-    const envSnippet = `VITE_EMAILJS_SERVICE_ID=your_service_id\nVITE_EMAILJS_TEMPLATE_ID=your_template_id\nVITE_EMAILJS_PUBLIC_KEY=your_public_key`;
-    navigator.clipboard.writeText(envSnippet);
-    setCopiedKey(true);
-    setTimeout(() => setCopiedKey(false), 2000);
   };
 
   return (
@@ -116,12 +144,14 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ onSuccess, standalone = fals
           </div>
           <div>
             <h3 className="text-2xl font-black font-display text-white">
-              You're Locked In for GOA '26!
+              {submissionResult.data?.attendance === 'yes' 
+                ? "You're Locked In for GOA '26!" 
+                : 'RSVP Received — Thanks for Letting Us Know'}
             </h3>
             <p className="text-sm text-slate-300 mt-2 max-w-md mx-auto leading-relaxed">
-              Confirmation email successfully dispatched to organizer at{' '}
-              <span className="text-goa-orange font-semibold">{EMAILJS_CONFIG.recipientEmail}</span>.
-              Pack your bags, the highway awaits on 12 December!
+              {submissionResult.data?.attendance === 'yes'
+                ? 'Confirmation email sent to your inbox! Pack your bags, the train awaits on 18 March!'
+                : 'The organizer has been notified. We\'ll miss you on this one!'}
             </p>
           </div>
 
@@ -129,10 +159,28 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ onSuccess, standalone = fals
             <div className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">
               Confirmation Summary:
             </div>
-            <div><strong className="text-white">Name:</strong> {submissionResult.data?.participant_name}</div>
-            <div><strong className="text-white">Email:</strong> {submissionResult.data?.participant_email}</div>
-            <div><strong className="text-white">Phone:</strong> {submissionResult.data?.participant_phone}</div>
-            <div><strong className="text-white">Status:</strong> {submissionResult.data?.attendance_status}</div>
+            <div><strong className="text-white">Name:</strong> {submissionResult.data?.fullName}</div>
+            <div><strong className="text-white">Email:</strong> {submissionResult.data?.email}</div>
+            <div><strong className="text-white">Phone:</strong> {submissionResult.data?.mobile}</div>
+            <div><strong className="text-white">Guests:</strong> {submissionResult.data?.guestCount}</div>
+            {submissionResult.data?.paymentRef && (
+              <div><strong className="text-white">Payment Ref:</strong> <span className="font-mono text-amber-300">{submissionResult.data?.paymentRef}</span></div>
+            )}
+            <div><strong className="text-white">Status:</strong> {submissionResult.data?.attendance === 'yes' ? '✅ Attending' : '❌ Not Attending'}</div>
+            <div className="flex items-center gap-1.5 text-[10px] text-emerald-400 mt-2">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Saved to database</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-[10px] text-amber-400">
+              <Info className="w-3.5 h-3.5" />
+              <span>Organizer email: {submissionResult.data?.organizerEmailStatus === 'sent' ? '✅ Sent' : '❌ Failed'}</span>
+            </div>
+            {submissionResult.data?.attendance === 'yes' && (
+              <div className="flex items-center gap-1.5 text-[10px] text-blue-400">
+                <Info className="w-3.5 h-3.5" />
+                <span>Guest confirmation: {submissionResult.data?.guestEmailStatus === 'sent' ? '✅ Sent' : '❌ Failed'}</span>
+              </div>
+            )}
           </div>
 
           <button
@@ -147,86 +195,35 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ onSuccess, standalone = fals
         </div>
       )}
 
-      {/* Unconfigured EmailJS Info State (Per Prompt Requirement) */}
-      {submissionResult?.notConfigured && (
-        <div className="p-6 sm:p-8 rounded-3xl bg-goa-card/95 border border-amber-500/40 space-y-5 animate-fadeIn">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0">
-              <Info className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="text-lg font-bold text-white">
-                Response Captured (Frontend Demo Mode)
-              </h3>
-              <p className="text-xs text-amber-300/90 mt-1 leading-relaxed">
-                Notice: EmailJS environment variables (<code className="text-amber-200">VITE_EMAILJS_*</code>) are not configured in your <code className="text-amber-200">.env</code> file. As per design requirements, we do not fake a live email send.
-              </p>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-goa-navy/80 border border-white/10 text-xs space-y-2 text-slate-300">
-            <div className="font-semibold text-goa-tealLight flex items-center justify-between">
-              <span>Submitted RSVP Payload (Ready for {EMAILJS_CONFIG.recipientEmail}):</span>
-              <span className="text-[10px] text-emerald-400 font-mono">Validated by Zod ✓</span>
-            </div>
-            <pre className="p-3 rounded-xl bg-black/40 font-mono text-[11px] text-slate-200 overflow-x-auto whitespace-pre-wrap">
-{JSON.stringify(submissionResult.data, null, 2)}
-            </pre>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-white">
-                How to enable live email delivery:
-              </span>
-              <button
-                type="button"
-                onClick={handleCopyEnv}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-goa-orange hover:text-amber-400"
-              >
-                {copiedKey ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedKey ? 'Copied' : 'Copy Variables'}</span>
-              </button>
-            </div>
-            <ol className="text-xs text-slate-300 space-y-1 list-decimal list-inside leading-relaxed">
-              <li>Sign up for a free account at <a href="https://www.emailjs.com/" target="_blank" rel="noreferrer" className="text-goa-orange underline">emailjs.com</a>.</li>
-              <li>Create an Email Service connecting to Gmail or your preferred provider.</li>
-              <li>Create an Email Template mapped to variables (<code className="text-goa-tealLight">participant_name</code>, <code className="text-goa-tealLight">participant_email</code>, <code className="text-goa-tealLight">participant_phone</code>, <code className="text-goa-tealLight">attendance_status</code>, <code className="text-goa-tealLight">optional_message</code>).</li>
-              <li>Add <code className="text-goa-tealLight">VITE_EMAILJS_SERVICE_ID</code>, <code className="text-goa-tealLight">VITE_EMAILJS_TEMPLATE_ID</code>, and <code className="text-goa-tealLight">VITE_EMAILJS_PUBLIC_KEY</code> to your <code className="text-slate-100">.env</code> file.</li>
-            </ol>
-          </div>
-
-          <button
-            onClick={() => {
-              setSubmissionResult(null);
-              reset();
-            }}
-            className="w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-white/15 text-white transition-colors"
-          >
-            Done / Submit Another Response
-          </button>
-        </div>
-      )}
-
-      {/* Error State */}
-      {submissionResult && !submissionResult.success && !submissionResult.notConfigured && (
+      {/* Rate Limited / Error State */}
+      {submissionResult && !submissionResult.success && (
         <div className="p-4 mb-6 rounded-2xl bg-rose-500/20 border border-rose-500/30 flex items-start gap-3 text-rose-300 text-xs">
-          <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-rose-400" />
+          <XCircle className="w-5 h-5 shrink-0 mt-0.5 text-rose-400" />
           <div>
-            <div className="font-bold text-white">Submission Failed</div>
+            <div className="font-bold text-white">
+              {submissionResult.retryAfter 
+                ? `Rate Limited — Try again in ${submissionResult.retryAfter}s` 
+                : 'Submission Failed'}
+            </div>
             <div>{submissionResult.message}</div>
+            {submissionResult.error && (
+              <details className="mt-2">
+                <summary className="cursor-pointer text-[10px] text-slate-400">Technical Details</summary>
+                <pre className="mt-2 p-2 bg-black/40 text-[10px] text-slate-300 rounded overflow-auto">{submissionResult.error}</pre>
+              </details>
+            )}
           </div>
         </div>
       )}
 
       {/* Main Form */}
-      {!submissionResult?.success && !submissionResult?.notConfigured && (
+      {!submissionResult?.success && (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-5">
-          {/* EmailJS Status Tag */}
+          {/* API Status Tag */}
           <div className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-white/5 border border-white/5 text-[11px]">
-            <span className="text-slate-400">Email Delivery Target:</span>
+            <span className="text-slate-400">Submission Target:</span>
             <span className="font-mono text-goa-tealLight font-semibold">
-              {EMAILJS_CONFIG.recipientEmail}
+              /api/rsvp (SMTP Email)
             </span>
           </div>
 
@@ -244,8 +241,7 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ onSuccess, standalone = fals
                 disabled={isSubmitting}
                 className={`w-full pl-10 pr-4 py-3 rounded-2xl bg-goa-card/70 border text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-goa-orange/50 transition-all ${
                   errors.fullName ? 'border-rose-500/60' : 'border-white/10 hover:border-white/20'
-                }`}
-              />
+                }`} />
             </div>
             {errors.fullName && (
               <p className="text-xs text-rose-400 mt-1 flex items-center gap-1">
@@ -269,8 +265,7 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ onSuccess, standalone = fals
                 disabled={isSubmitting}
                 className={`w-full pl-10 pr-4 py-3 rounded-2xl bg-goa-card/70 border text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-goa-orange/50 transition-all ${
                   errors.email ? 'border-rose-500/60' : 'border-white/10 hover:border-white/20'
-                }`}
-              />
+                }`} />
             </div>
             {errors.email && (
               <p className="text-xs text-rose-400 mt-1 flex items-center gap-1">
@@ -294,8 +289,7 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ onSuccess, standalone = fals
                 disabled={isSubmitting}
                 className={`w-full pl-10 pr-4 py-3 rounded-2xl bg-goa-card/70 border text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-goa-orange/50 transition-all ${
                   errors.mobile ? 'border-rose-500/60' : 'border-white/10 hover:border-white/20'
-                }`}
-              />
+                }`} />
             </div>
             {errors.mobile && (
               <p className="text-xs text-rose-400 mt-1 flex items-center gap-1">
@@ -312,53 +306,82 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ onSuccess, standalone = fals
             </label>
             <div className="grid grid-cols-2 gap-3">
               <label
-                className={`flex flex-col items-center justify-center p-3.5 rounded-2xl border cursor-pointer transition-all ${
-                  attendanceValue === 'yes'
+                className={`flex flex-col items-center justify-center p-3.5 rounded-2xl border cursor-pointer transition-all ${attendanceValue === 'yes'
                     ? 'bg-gradient-to-br from-goa-orange/20 to-amber-500/20 border-goa-orange text-white shadow-glow-orange'
-                    : 'bg-goa-card/60 border-white/10 text-slate-400 hover:border-white/20'
-                }`}
-              >
-                <input
-                  type="radio"
-                  value="yes"
-                  {...register('attendance')}
-                  className="sr-only"
-                />
+                    : 'bg-goa-card/60 border-white/10 text-slate-400 hover:border-white/20'}`}>
+                <input type="radio" value="yes" {...register('attendance')} className="sr-only" />
                 <span className="text-lg mb-1">🌴🔥</span>
-                <span className="text-xs font-bold text-center">
-                  HELL YEAH, I'M IN!
-                </span>
-                <span className="text-[10px] text-slate-400 mt-0.5">
-                  Dec 12 - 17, 2026
-                </span>
+                <span className="text-xs font-bold text-center">HELL YEAH, I'M IN!</span>
+                <span className="text-[10px] text-slate-400 mt-0.5">Mar 18 - 22, 2026</span>
               </label>
 
               <label
-                className={`flex flex-col items-center justify-center p-3.5 rounded-2xl border cursor-pointer transition-all ${
-                  attendanceValue === 'no'
+                className={`flex flex-col items-center justify-center p-3.5 rounded-2xl border cursor-pointer transition-all ${attendanceValue === 'no'
                     ? 'bg-rose-500/20 border-rose-500 text-white'
-                    : 'bg-goa-card/60 border-white/10 text-slate-400 hover:border-white/20'
-                }`}
-              >
-                <input
-                  type="radio"
-                  value="no"
-                  {...register('attendance')}
-                  className="sr-only"
-                />
+                    : 'bg-goa-card/60 border-white/10 text-slate-400 hover:border-white/20'}`}>
+                <input type="radio" value="no" {...register('attendance')} className="sr-only" />
                 <span className="text-lg mb-1">😢💔</span>
-                <span className="text-xs font-bold text-center">
-                  Sadly Gotta Skip
-                </span>
-                <span className="text-[10px] text-slate-400 mt-0.5">
-                  Missing the legend
-                </span>
+                <span className="text-xs font-bold text-center">Sadly Gotta Skip</span>
+                <span className="text-[10px] text-slate-400 mt-0.5">Missing the legend</span>
               </label>
             </div>
-            {errors.attendance && (
-              <p className="text-xs text-rose-400 mt-1">{errors.attendance.message}</p>
-            )}
+            {errors.attendance && <p className="text-xs text-rose-400 mt-1">{errors.attendance.message}</p>}
           </div>
+
+          {/* Number of People (only show if attending) */}
+          {attendanceValue === 'yes' && (
+            <div>
+              <label className="block text-xs font-bold tracking-wider uppercase text-slate-300 mb-1.5">
+                Number of People <span className="text-goa-orange">*</span>
+              </label>
+              <div className="relative">
+                <Users className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <select
+                  {...register('guestCount', { valueAsNumber: true })}
+                  disabled={isSubmitting}
+                  className={`w-full pl-10 pr-4 py-3 rounded-2xl bg-goa-card/70 border text-sm text-white focus:outline-none focus:ring-2 focus:ring-goa-orange/50 transition-all appearance-none ${errors.guestCount ? 'border-rose-500/60' : 'border-white/10 hover:border-white/20'}`}>
+                  <option value={1}>Just Me (1)</option>
+                  <option value={2}>Me + 1 Guest (2)</option>
+                  <option value={3}>Me + 2 Guests (3)</option>
+                  <option value={4}>Me + 3 Guests (4)</option>
+                  <option value={5}>Me + 4 Guests (5)</option>
+                </select>
+              </div>
+              {errors.guestCount && (
+                <p className="text-xs text-rose-400 mt-1 flex items-center gap-1">
+                  <AlertCircle className="w-3.5 h-3.5" />
+                  <span>{errors.guestCount.message}</span>
+                </p>
+              )}
+            </div>
+          )}
+
+          {/* Payment Reference (only show if attending) */}
+          {attendanceValue === 'yes' && (
+            <div>
+              <label className="block text-xs font-bold tracking-wider uppercase text-slate-300 mb-1.5">
+                Payment Reference (Optional)
+              </label>
+              <div className="relative">
+                <Receipt className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  placeholder="e.g. UPI Ref: 1234567890 / Bank TXN ID"
+                  {...register('paymentRef')}
+                  disabled={isSubmitting}
+                  className={`w-full pl-10 pr-4 py-3 rounded-2xl bg-goa-card/70 border text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-goa-orange/50 transition-all ${errors.paymentRef ? 'border-rose-500/60' : 'border-white/10 hover:border-white/20'}`} />
+              </div>
+              <p className="text-[10px] text-slate-400 mt-1">
+                Enter UPI transaction ID / Bank reference if advance paid. Leave blank if paying later.
+              </p>
+              {errors.paymentRef && (
+                <p className="text-xs text-rose-400 mt-1 flex items-center gap-1">
+                  <AlertCircle className="w-3.5 h-3.5" />
+                  <span>{errors.paymentRef.message}</span>
+                </p>
+              )}
+            </div>
+          )}
 
           {/* Optional Message */}
           <div>
@@ -372,8 +395,7 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ onSuccess, standalone = fals
                 placeholder="e.g. Can drive the expressway stretch, ready for watersports, pumped for Tito's!"
                 {...register('message')}
                 disabled={isSubmitting}
-                className="w-full pl-10 pr-4 py-3 rounded-2xl bg-goa-card/70 border border-white/10 hover:border-white/20 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-goa-orange/50 transition-all resize-none"
-              />
+                className="w-full pl-10 pr-4 py-3 rounded-2xl bg-goa-card/70 border border-white/10 hover:border-white/20 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-goa-orange/50 transition-all resize-none" />
             </div>
           </div>
 
@@ -381,8 +403,7 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ onSuccess, standalone = fals
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3.5 sm:py-4 px-6 rounded-2xl font-display font-black text-sm uppercase tracking-wider text-white bg-gradient-to-r from-goa-orange via-amber-500 to-goa-orange bg-[length:200%_auto] hover:bg-right transition-all duration-300 shadow-glow-orange active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-          >
+            className="w-full py-3.5 sm:py-4 px-6 rounded-2xl font-display font-black text-sm uppercase tracking-wider text-white bg-gradient-to-r from-goa-orange via-amber-500 to-goa-orange bg-[length:200%_auto] hover:bg-right transition-all duration-300 shadow-glow-orange active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
             {isSubmitting ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -397,9 +418,7 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ onSuccess, standalone = fals
             )}
           </button>
 
-          <p className="text-center text-[11px] text-slate-400">
-            🔒 Strictly frontend submission. No persistent browser storage or external tracking.
-          </p>
+          <p className="text-center text-[11px] text-slate-400">🔒 Submitted securely via HTTPS. SMTP emails sent from server. No client-side credentials.</p>
         </form>
       )}
     </div>

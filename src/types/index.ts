@@ -25,8 +25,8 @@ export interface ItineraryActivity {
 
 export interface DayPlan {
   dayNumber: number;
-  date: string; // e.g., '12 December 2026'
-  dayOfWeek: string; // 'Saturday'
+  date: string; // e.g., '19 March 2026'
+  dayOfWeek: string; // 'Thursday'
   title: string;
   subtitle: string;
   theme: string;
@@ -74,12 +74,40 @@ export interface EmergencyContact {
   type: 'police' | 'medical' | 'roadside' | 'tourist';
 }
 
+export interface TrainOption {
+  id: string;
+  date: string;
+  departureTime: string;
+  trainNumber: string;
+  trainName: string;
+  route: string;
+  arrivalTime: string;
+  arrivalDate: string;
+}
+
+export interface AccommodationOption {
+  id: string;
+  name: string;
+  nearestBeach: string;
+  priceRange: string;
+  type: string;
+  description: string;
+}
+
 export interface RSVPFormData {
   fullName: string;
   email: string;
   mobile: string;
   attendance: 'yes' | 'no';
+  guestCount?: number;
   message?: string;
+}
+
+export interface RSVPSubmission extends RSVPFormData {
+  id: string;
+  createdAt: string;
+  organizerEmailStatus?: 'pending' | 'sent' | 'failed';
+  guestEmailStatus?: 'pending' | 'sent' | 'failed' | 'not_applicable';
 }
 
 export interface TripMeta {
@@ -98,5 +126,8 @@ export interface TripMeta {
   distanceKm: number;
   estimatedDriveTime: string;
   keyRoute: string;
+  advanceDeadline?: string;
+  confirmationDeadline?: string;
+  advanceAmount?: string;
 }
 

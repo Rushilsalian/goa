@@ -1,11 +1,11 @@
 import React from 'react';
 import { TRIP_HIGHLIGHTS } from '../../data/trip';
 import { SectionHeading } from '../common/SectionHeading';
-import { Compass, Flame, Shield, Palmtree, ArrowRight } from 'lucide-react';
+import { Train, Flame, Shield, Palmtree, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const iconMap = {
-  Compass,
+  Train,
   Flame,
   Shield,
   Palmtree,
@@ -18,12 +18,12 @@ export const HighlightsGrid: React.FC = () => {
         badge="Unforgettable Experiences"
         title="GOA '26"
         highlight="Trip Highlights"
-        subtitle="Curated exclusively for the boys: thrilling highways, sunset cliff bars, historic fortwalls, and pristine coastal bays."
+        subtitle="Curated exclusively for the boys: scenic railway, sunset cliff bars, historic fortwalls, and pristine coastal bays."
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {TRIP_HIGHLIGHTS.map((item) => {
-          const Icon = iconMap[item.icon as keyof typeof iconMap] || Compass;
+          const Icon = iconMap[item.icon as keyof typeof iconMap] || Train;
           return (
             <div
               key={item.title}

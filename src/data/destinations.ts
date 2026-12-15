@@ -85,7 +85,7 @@ export const DESTINATIONS: Destination[] = [
   {
     id: "basilica-bom-jesus",
     name: "Basilica of Bom Jesus",
-    region: "north", // located in Old Goa, Central/North border
+    region: "north",
     category: "heritage",
     description: "A UNESCO World Heritage marvel completed in 1605, recognized worldwide as a masterpiece of Baroque architecture. Houses the silver casket preserving the sacred incorrupt remains of St. Francis Xavier.",
     highlights: ["UNESCO World Heritage Site", "Sacred tomb of St. Francis Xavier", "Intricate 17th-century gilded altarpiece", "Black granite Baroque façade"],
@@ -134,5 +134,17 @@ export const DESTINATIONS: Destination[] = [
     vibe: "Dramatic, Wild & Enchanting",
     googleMapsUrl: "https://maps.google.com/?q=Cabo+de+Rama+Fort",
   },
+  {
+    id: "panaji-casino",
+    name: "Panaji Floating Casinos",
+    region: "north",
+    category: "nightlife",
+    description: "Luxury floating casinos on the Mandovi River offering gaming tables, slot machines, lavish buffet dinners, and live entertainment. Popular options include Deltin Royale, Casino Pride, and Casino Carnival.",
+    highlights: ["Poker, Blackjack, Roulette, Slots", "Unlimited premium buffet & drinks", "Live music & dance performances", "Mandovi River sunset views"],
+    imageUrl: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80",
+    visitDuration: "4 - 6 Hours",
+    bestTime: "8:00 PM - 2:00 AM",
+    vibe: "Glamorous, High-Stakes & Entertaining",
+    googleMapsUrl: "https://maps.google.com/?q=Deltin+Royale+Casino+Goa",
+  },
 ];
-

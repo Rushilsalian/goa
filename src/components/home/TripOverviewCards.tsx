@@ -4,10 +4,10 @@ import {
   Calendar, 
   Moon, 
   MapPin, 
-  Car, 
+  Train,
   Users, 
-  ShieldCheck, 
-  Sparkles 
+  CreditCard,
+  AlertCircle
 } from 'lucide-react';
 
 interface TripOverviewCardsProps {
@@ -27,36 +27,36 @@ export const TripOverviewCards: React.FC<TripOverviewCardsProps> = ({ onOpenRSVP
             Trip Timeline
           </div>
           <div className="text-2xl font-black font-display text-white mt-1">
-            6 Days / 5 Nights
+            {TRIP_DATA.durationDays} Days / {TRIP_DATA.durationNights} Nights
           </div>
           <p className="text-xs text-slate-300 mt-2">
-            Departing: <strong className="text-white">Sat, 12 Dec 2026</strong><br />
-            Returning: <strong className="text-white">Thu, 17 Dec 2026</strong>
+            Departing: <strong className="text-white">{TRIP_DATA.departureDate}</strong><br />
+            Returning: <strong className="text-white">{TRIP_DATA.returnDate}</strong>
           </p>
           <div className="mt-4 pt-3 border-t border-white/5 flex items-center gap-1.5 text-xs text-goa-tealLight">
             <Moon className="w-3.5 h-3.5" />
-            <span>3 Nights North + 2 Nights South</span>
+            <span>{TRIP_DATA.durationNights} Nights Goa</span>
           </div>
         </div>
 
         {/* Card 2: Route & Transit */}
         <div className="glass-card rounded-3xl p-6 border border-white/10 relative overflow-hidden group">
           <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-            <Car className="w-6 h-6" />
+            <Train className="w-6 h-6" />
           </div>
           <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-            Highway Distance
+            Rail Distance
           </div>
           <div className="text-2xl font-black font-display text-white mt-1">
-            590 KM Roadtrip
+            590 KM Konkan Railway
           </div>
           <p className="text-xs text-slate-300 mt-2">
-            Mode: <strong className="text-white">Personal SUV</strong><br />
-            Route: <span className="text-slate-300">NH 48 + Amboli Ghat</span>
+            Mode: <strong className="text-white">{TRIP_DATA.transport}</strong><br />
+            Route: <span className="text-slate-300">Mumbai CSMT → Madgaon</span>
           </p>
           <div className="mt-4 pt-3 border-t border-white/5 flex items-center gap-1.5 text-xs text-amber-300">
             <MapPin className="w-3.5 h-3.5" />
-            <span>Estimated 10 - 11 hours drive</span>
+            <span>~10-12 Hours Scenic Journey</span>
           </div>
         </div>
 
@@ -91,23 +91,24 @@ export const TripOverviewCards: React.FC<TripOverviewCardsProps> = ({ onOpenRSVP
           </div>
         </div>
 
-        {/* Card 4: Trip Creed & Status */}
+        {/* Card 4: Payment Deadlines */}
         <div className="glass-card rounded-3xl p-6 border border-white/10 relative overflow-hidden group">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 text-indigo-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-            <ShieldCheck className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <CreditCard className="w-6 h-6" />
           </div>
           <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-            Trip Status
+            Payment Deadlines
           </div>
           <div className="text-2xl font-black font-display text-white mt-1">
-            100% Confirmed
+            {TRIP_DATA.advanceAmount || '₹5,000 pp'}
           </div>
           <p className="text-xs text-slate-300 mt-2">
-            Villas shortlisted, fuel budget planned, and driving playlist in progress.
+            Advance due: <strong className="text-amber-300">{TRIP_DATA.advanceDeadline || '7 Jan 2026'}</strong><br />
+            RSVP by: <strong className="text-rose-300">{TRIP_DATA.confirmationDeadline || '6 Jan 2026'}</strong>
           </p>
-          <div className="mt-4 pt-3 border-t border-white/5 flex items-center gap-1.5 text-xs text-indigo-300 font-semibold">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Frontend Planner Active</span>
+          <div className="mt-4 pt-3 border-t border-white/5 flex items-center gap-1.5 text-xs text-amber-300">
+            <AlertCircle className="w-3.5 h-3.5" />
+            <span>Confirm & Pay to Lock Spot</span>
           </div>
         </div>
       </div>

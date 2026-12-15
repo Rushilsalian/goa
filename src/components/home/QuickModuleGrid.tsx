@@ -7,18 +7,20 @@ import {
   Calculator, 
   CheckSquare, 
   Sparkles,
-  ArrowRight
+  ArrowRight,
+  Download
 } from 'lucide-react';
 
 interface QuickModuleGridProps {
   onOpenRSVP: () => void;
+  onDownloadItinerary: () => void;
 }
 
-export const QuickModuleGrid: React.FC<QuickModuleGridProps> = ({ onOpenRSVP }) => {
+export const QuickModuleGrid: React.FC<QuickModuleGridProps> = ({ onOpenRSVP, onDownloadItinerary }) => {
   const modules = [
     {
-      title: "6-Day Detailed Itinerary",
-      subtitle: "Day-by-day roadmap with timeline & card views, timings, Google Maps links, and food stops.",
+      title: "5-Day Detailed Itinerary",
+      subtitle: "Day-by-day timeline with train schedule, activities, Google Maps links, and food stops.",
       to: "/itinerary",
       icon: CalendarDays,
       badge: "Full Schedule",
@@ -36,7 +38,7 @@ export const QuickModuleGrid: React.FC<QuickModuleGridProps> = ({ onOpenRSVP }) 
     },
     {
       title: "Trip Budget Calculator",
-      subtitle: "Interactive expense estimator: fuel, stay, food, parties, water sports, and per-person split.",
+      subtitle: "Interactive expense estimator: train, stay, food, parties, water sports, and per-person split.",
       to: "/budget",
       icon: Calculator,
       badge: "Live Split",
@@ -45,7 +47,7 @@ export const QuickModuleGrid: React.FC<QuickModuleGridProps> = ({ onOpenRSVP }) 
     },
     {
       title: "Essentials & Packing Lists",
-      subtitle: "Interactive checklists for car prep, documents, packing gear, travel tips, and emergency contacts.",
+      subtitle: "Interactive checklists for train travel, documents, packing gear, travel tips, and emergency contacts.",
       to: "/essentials",
       icon: CheckSquare,
       badge: "Preparation",
@@ -99,8 +101,19 @@ export const QuickModuleGrid: React.FC<QuickModuleGridProps> = ({ onOpenRSVP }) 
         })}
       </div>
 
+      {/* Download Itinerary Button */}
+      <div className="mt-8">
+        <button
+          onClick={onDownloadItinerary}
+          className="w-full sm:w-auto mx-auto md:mx-0 px-8 py-4 rounded-2xl font-display font-black text-sm uppercase tracking-wider text-white bg-gradient-to-r from-goa-tealLight to-teal-500 hover:from-teal-500 hover:to-goa-tealLight transition-all duration-300 shadow-glow-teal active:scale-95 flex items-center justify-center gap-2"
+        >
+          <Download className="w-4 h-4 text-white" />
+          <span>Download Trip Itinerary (PDF)</span>
+        </button>
+      </div>
+
       {/* Prominent RSVP Banner Box */}
-      <div className="mt-8 rounded-3xl p-8 sm:p-10 bg-gradient-to-r from-goa-card via-goa-navy to-goa-card border border-goa-orange/30 shadow-glass relative overflow-hidden">
+      <div className="mt-12 rounded-3xl p-8 sm:p-10 bg-gradient-to-r from-goa-card via-goa-navy to-goa-card border border-goa-orange/30 shadow-glass relative overflow-hidden">
         <div className="absolute top-0 right-0 w-80 h-80 bg-goa-orange/15 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
         
         <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
@@ -113,7 +126,7 @@ export const QuickModuleGrid: React.FC<QuickModuleGridProps> = ({ onOpenRSVP }) 
               Are You In? Lock In Your Spot With The Boys
             </h3>
             <p className="text-sm text-slate-300">
-              Only 2 spots left in the SUV! Submit your RSVP directly to the organizer.
+              Only {6 - 4} spots left! Submit your RSVP directly to the organizer.
             </p>
           </div>
 

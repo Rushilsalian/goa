@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Compass, Car, Heart, Shield, ArrowUpRight } from 'lucide-react';
+import { Compass, Train, Heart, Shield, ArrowUpRight } from 'lucide-react';
 import { TRIP_DATA } from '../../data/trip';
 
 export const Footer: React.FC = () => {
@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-goa-orange to-amber-500 p-0.5 shadow-glow-orange">
                 <div className="w-full h-full bg-goa-dark rounded-[10px] flex items-center justify-center">
-                  <Car className="w-5 h-5 text-goa-orange" />
+                  <Train className="w-5 h-5 text-goa-orange" />
                 </div>
               </div>
               <span className="font-display font-black text-2xl tracking-tight text-white">
@@ -21,7 +21,7 @@ export const Footer: React.FC = () => {
               </span>
             </div>
             <p className="text-sm text-slate-300 max-w-md leading-relaxed">
-              {TRIP_DATA.subtitle}. 6 days, 5 nights, 590 km of highway tarmac, mountain ghats, sun-drenched beaches, and unforgettable memories with the boys.
+              {TRIP_DATA.subtitle}. 5 days, 4 nights, scenic Konkan Railway journey, sun-drenched beaches, and unforgettable memories with the boys.
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-2 text-xs font-semibold text-slate-300">
               <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">
@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
                 🗓️ {TRIP_DATA.departureDate} – {TRIP_DATA.returnDate}
               </span>
               <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">
-                🚘 {TRIP_DATA.transport}
+                🚂 {TRIP_DATA.transport}
               </span>
             </div>
           </div>
@@ -44,27 +44,32 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link to="/" className="hover:text-goa-orange transition-colors flex items-center gap-1.5">
-                  <Compass className="w-4 h-4 text-goa-tealLight" /> Dashboard
+                  <Compass className="w-4 h-4 text-goa-tealLight" />
+                  Dashboard
                 </Link>
               </li>
               <li>
                 <Link to="/itinerary" className="hover:text-goa-orange transition-colors flex items-center gap-1.5">
-                  <ArrowUpRight className="w-3.5 h-3.5 text-goa-tealLight" /> 6-Day Itinerary
+                  <ArrowUpRight className="w-3.5 h-3.5 text-goa-tealLight" />
+                  5-Day Itinerary
                 </Link>
               </li>
               <li>
                 <Link to="/explore" className="hover:text-goa-orange transition-colors flex items-center gap-1.5">
-                  <ArrowUpRight className="w-3.5 h-3.5 text-goa-tealLight" /> Explore North & South
+                  <ArrowUpRight className="w-3.5 h-3.5 text-goa-tealLight" />
+                  Explore North & South
                 </Link>
               </li>
               <li>
                 <Link to="/budget" className="hover:text-goa-orange transition-colors flex items-center gap-1.5">
-                  <ArrowUpRight className="w-3.5 h-3.5 text-goa-tealLight" /> Budget Calculator
+                  <ArrowUpRight className="w-3.5 h-3.5 text-goa-tealLight" />
+                  Budget Calculator
                 </Link>
               </li>
               <li>
                 <Link to="/essentials" className="hover:text-goa-orange transition-colors flex items-center gap-1.5">
-                  <ArrowUpRight className="w-3.5 h-3.5 text-goa-tealLight" /> Essentials & Checklist
+                  <ArrowUpRight className="w-3.5 h-3.5 text-goa-tealLight" />
+                  Essentials & Checklist
                 </Link>
               </li>
             </ul>
@@ -101,4 +106,3 @@ export const Footer: React.FC = () => {
     </footer>
   );
 };
-
