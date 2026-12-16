@@ -43,7 +43,7 @@ export const RSVPPage: React.FC = () => {
             </div>
 
             <div className="p-3.5 rounded-2xl bg-white/5 border border-white/5 text-[11px] text-slate-300 leading-relaxed">
-              <span className="font-semibold text-white">Current Roster:</span> {TRIP_DATA.confirmedSpots} of {TRIP_DATA.totalSpots} spots confirmed. {TRIP_DATA.totalSpots - TRIP_DATA.confirmedSpots} spots left. Confirming early helps finalize accommodation bookings!
+              <span className="font-semibold text-white">Current Roster:</span> {TRIP_DATA.confirmedSpots} friends RSVP'd so far. All friends welcome — no limit on spots!
             </div>
           </div>
 

@@ -66,27 +66,19 @@ export const TripOverviewCards: React.FC<TripOverviewCardsProps> = ({ onOpenRSVP
             <Users className="w-6 h-6" />
           </div>
           <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-            Confirmed Crew
+            RSVPs Received
           </div>
           <div className="text-2xl font-black font-display text-white mt-1">
-            {TRIP_DATA.confirmedSpots} / {TRIP_DATA.totalSpots} Spots Taken
+            {TRIP_DATA.confirmedSpots} Friends In
           </div>
           
-          {/* Progress Bar */}
-          <div className="w-full bg-white/10 h-2 rounded-full mt-3 overflow-hidden">
-            <div
-              className="bg-gradient-to-r from-goa-orange to-goa-tealLight h-full rounded-full transition-all duration-500"
-              style={{ width: `${(TRIP_DATA.confirmedSpots / TRIP_DATA.totalSpots) * 100}%` }}
-            />
-          </div>
-
           <div className="mt-3 flex items-center justify-between text-xs text-slate-300">
-            <span className="text-emerald-400 font-semibold">2 Spots Available</span>
+            <span className="text-emerald-400 font-semibold">All friends welcome — no limit</span>
             <button
               onClick={onOpenRSVP}
               className="text-goa-orange hover:text-amber-400 font-bold underline cursor-pointer"
             >
-              Claim Spot →
+              Add Your RSVP →
             </button>
           </div>
         </div>

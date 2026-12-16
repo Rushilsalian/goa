@@ -11,8 +11,9 @@ export const TRIP_DATA: TripMeta = {
   durationDays: 5,
   durationNights: 4,
   tripType: "Boys Trip",
-  totalSpots: 6,
-  confirmedSpots: 4,
+  // No limit on RSVPs - all friends welcome
+  totalSpots: 999,
+  confirmedSpots: 0,
   distanceKm: 590,
   estimatedDriveTime: "~10-12 Hours by Train",
   keyRoute: "Mumbai CSMT → Madgaon (Goa) via Konkan Railway",

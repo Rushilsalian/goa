@@ -126,7 +126,7 @@ export const QuickModuleGrid: React.FC<QuickModuleGridProps> = ({ onOpenRSVP, on
               Are You In? Lock In Your Spot With The Boys
             </h3>
             <p className="text-sm text-slate-300">
-              Only {6 - 4} spots left! Submit your RSVP directly to the organizer.
+              All friends welcome — no limit! Submit your RSVP directly to the organizer.
             </p>
           </div>
 

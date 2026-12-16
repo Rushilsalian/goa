@@ -84,8 +84,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenRSVP }) => {
 
           <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-goa-card/80 border border-white/10 backdrop-blur-md">
             <Users className="w-4 h-4 text-emerald-400" />
-            <span className="font-semibold text-emerald-300">{TRIP_DATA.confirmedSpots} Confirmed</span>
-            <span className="text-slate-400">({TRIP_DATA.totalSpots - TRIP_DATA.confirmedSpots} Spots Open)</span>
+            <span className="font-semibold text-emerald-300">{TRIP_DATA.confirmedSpots} RSVPs Received</span>
+            <span className="text-slate-400">(All friends welcome — no limit)</span>
           </div>
 
           {TRIP_DATA.estimatedBudget && (
