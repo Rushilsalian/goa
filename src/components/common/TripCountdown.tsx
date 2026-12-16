@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { TRIP_COUNTDOWN_TARGET } from '../../data/trip';
+import { TRIP_COUNTDOWN_TARGET, TRIP_DATA } from '../../data/trip';
 import { Clock, Calendar } from 'lucide-react';
 
 interface TimeLeft {
@@ -62,7 +62,7 @@ export const TripCountdown: React.FC<TripCountdownProps> = ({ compact = false })
     <div className="w-full max-w-2xl mx-auto">
       <div className="flex items-center justify-center gap-2 mb-3 text-xs md:text-sm font-semibold tracking-widest uppercase text-goa-tealLight">
         <Calendar className="w-4 h-4 text-goa-orange" />
-        <span>Departure Countdown • 12 Dec 2026, 05:00 AM</span>
+        <span>Departure Countdown • {TRIP_DATA.departureDate} • {TRIP_DATA.estimatedDriveTime.replace('~', '').replace('by Train', '').trim()}</span>
       </div>
 
       <div className="grid grid-cols-4 gap-2 sm:gap-4">
