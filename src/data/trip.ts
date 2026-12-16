@@ -1,10 +1,10 @@
 import { TripMeta } from '../types';
 
 export const TRIP_DATA: TripMeta = {
-  title: "GOA '26 — The Boys Trip",
+  title: "GOA '27 — The Boys Trip",
   subtitle: "The Ultimate Mumbai to Goa Train Expedition",
-  departureDate: "18 March 2026",
-  returnDate: "22 March 2026",
+  departureDate: "18 March 2027",
+  returnDate: "22 March 2027",
   startLocation: "Mumbai",
   destination: "Goa (North & South)",
   transport: "Train (Konkan Railway)",
@@ -18,13 +18,13 @@ export const TRIP_DATA: TripMeta = {
   estimatedDriveTime: "~10-12 Hours by Train",
   keyRoute: "Mumbai CSMT → Madgaon (Goa) via Konkan Railway",
   // Payment deadlines
-  advanceDeadline: "7 January 2026",
-  confirmationDeadline: "6 January 2026",
+  advanceDeadline: "7 January 2027",
+  confirmationDeadline: "6 January 2027",
   advanceAmount: "₹3,000 per person",
   estimatedBudget: "₹10,000–12,000 per person",
 };
 
-export const TRIP_COUNTDOWN_TARGET = "2026-03-18T21:54:00+05:30";
+export const TRIP_COUNTDOWN_TARGET = "2027-03-18T21:54:00+05:30";
 
 export interface RouteWaypoint {
   id: string;

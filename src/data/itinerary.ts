@@ -3,7 +3,7 @@ import { DayPlan } from '../types';
 export const ITINERARY_DAYS: DayPlan[] = [
   {
     dayNumber: 1,
-    date: "19 March 2026",
+    date: "19 March 2027",
     dayOfWeek: "Friday",
     title: "Arrival in Goa & North Goa Vibes",
     subtitle: "Overnight train arrival, check-in, and Baga Beach sunset",
@@ -105,7 +105,7 @@ export const ITINERARY_DAYS: DayPlan[] = [
   },
   {
     dayNumber: 2,
-    date: "20 March 2026",
+    date: "20 March 2027",
     dayOfWeek: "Saturday",
     title: "Anjuna, Vagator & Panaji Casino Night",
     subtitle: "Bohemian beaches, cliffside forts, and floating casino entertainment",
@@ -168,7 +168,7 @@ export const ITINERARY_DAYS: DayPlan[] = [
   },
   {
     dayNumber: 3,
-    date: "21 March 2026",
+    date: "21 March 2027",
     dayOfWeek: "Sunday",
     title: "South Goa Day Trip — Forts & Pristine Beaches",
     subtitle: "Cabo de Rama cliffs, Agonda tranquility, and Palolem paradise",
@@ -219,7 +219,7 @@ export const ITINERARY_DAYS: DayPlan[] = [
   },
   {
     dayNumber: 4,
-    date: "22 March 2026",
+    date: "22 March 2027",
     dayOfWeek: "Monday",
     title: "Return Journey — Goa to Mumbai",
     subtitle: "Morning at leisure, then board your return train",
