@@ -4,7 +4,6 @@ import {
   Compass, 
   CalendarDays, 
   MapPin, 
-  Calculator, 
   Sparkles 
 } from 'lucide-react';
 
@@ -17,7 +16,6 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenRSVP }) => {
     { to: '/', label: 'Dashboard', icon: Compass },
     { to: '/itinerary', label: 'Itinerary', icon: CalendarDays },
     { to: '/explore', label: 'Explore', icon: MapPin },
-    { to: '/budget', label: 'Budget', icon: Calculator },
   ];
 
   return (

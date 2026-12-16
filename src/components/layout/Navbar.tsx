@@ -4,7 +4,6 @@ import {
   Compass, 
   CalendarDays, 
   MapPin, 
-  Calculator, 
   CheckSquare, 
   Sparkles,
   Menu,
@@ -38,7 +37,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRSVP }) => {
     { to: '/', label: 'Dashboard', icon: Compass },
     { to: '/itinerary', label: 'Itinerary', icon: CalendarDays },
     { to: '/explore', label: 'Explore Goa', icon: MapPin },
-    { to: '/budget', label: 'Budget Calculator', icon: Calculator },
     { to: '/essentials', label: 'Trip Essentials', icon: CheckSquare },
   ];
 

@@ -4,7 +4,6 @@ import { SectionHeading } from '../common/SectionHeading';
 import { 
   CalendarDays, 
   MapPin, 
-  Calculator, 
   CheckSquare, 
   Sparkles,
   ArrowRight,
@@ -35,15 +34,6 @@ export const QuickModuleGrid: React.FC<QuickModuleGridProps> = ({ onOpenRSVP, on
       badge: "Curated Guide",
       color: "from-teal-500/20 to-cyan-500/20 border-teal-500/30 text-goa-tealLight",
       image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80",
-    },
-    {
-      title: "Trip Budget Calculator",
-      subtitle: "Interactive expense estimator: train, stay, food, parties, water sports, and per-person split.",
-      to: "/budget",
-      icon: Calculator,
-      badge: "Live Split",
-      color: "from-emerald-500/20 to-teal-500/20 border-emerald-500/30 text-emerald-400",
-      image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
     },
     {
       title: "Essentials & Packing Lists",

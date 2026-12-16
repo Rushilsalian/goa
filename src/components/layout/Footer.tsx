@@ -61,12 +61,6 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/budget" className="hover:text-goa-orange transition-colors flex items-center gap-1.5">
-                  <ArrowUpRight className="w-3.5 h-3.5 text-goa-tealLight" />
-                  Budget Calculator
-                </Link>
-              </li>
-              <li>
                 <Link to="/essentials" className="hover:text-goa-orange transition-colors flex items-center gap-1.5">
                   <ArrowUpRight className="w-3.5 h-3.5 text-goa-tealLight" />
                   Essentials & Checklist

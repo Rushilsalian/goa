@@ -9,7 +9,6 @@ import { RSVPModal } from './components/rsvp/RSVPModal';
 import { HomePage } from './pages/HomePage';
 import { ItineraryView } from './components/itinerary/ItineraryView';
 import { ExploreView } from './components/explore/ExploreView';
-import { BudgetCalculator } from './components/budget/BudgetCalculator';
 import { EssentialsView } from './components/essentials/EssentialsView';
 import { RSVPPage } from './pages/RSVPPage';
 
@@ -48,7 +47,6 @@ export function App() {
             <Route path="/" element={<HomePage onOpenRSVP={handleOpenRSVP} />} />
             <Route path="/itinerary" element={<ItineraryView />} />
             <Route path="/explore" element={<ExploreView />} />
-            <Route path="/budget" element={<BudgetCalculator />} />
             <Route path="/essentials" element={<EssentialsView />} />
             <Route path="/rsvp" element={<RSVPPage />} />
             <Route path="*" element={<HomePage onOpenRSVP={handleOpenRSVP} />} />
